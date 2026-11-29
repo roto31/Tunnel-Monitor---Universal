@@ -6,90 +6,67 @@ Download macOS builds from the GitHub **Releases** tab:
 
 **https://github.com/roto31/Tunnel-Monitor---Universal/releases**
 
-## Sanitized public line (UniFi site-to-site)
+## Current Mac package: public 1.x (Latest)
 
-`legacy/Public` mirrors [UniFi-Tunnel-Monitor](https://github.com/roto31/UniFi-Tunnel-Monitor). These tags do **not** replace Universal Latest (`v2.0.0`).
+GitHub **Latest** on this repo is the sanitized public Mac line (mirrors [UniFi-Tunnel-Monitor](https://github.com/roto31/UniFi-Tunnel-Monitor)). Universal core **v2.0.0** is historical and is **not** Latest.
 
 | Tag | Package | Notes |
 |-----|---------|--------|
-| [tunnel-monitor-v1.5.0](https://github.com/roto31/Tunnel-Monitor---Universal/releases/tag/tunnel-monitor-v1.5.0) | `Tunnel-Monitor-1.5.0.pkg` | Spoke policy-route card and **Install Checker**. Developer ID signed, notarized, and stapled. |
-| [tunnel-monitor-v1.3.1](https://github.com/roto31/Tunnel-Monitor---Universal/releases/tag/tunnel-monitor-v1.3.1) | `Tunnel-Monitor-1.3.1.pkg` | Previous notarized public package |
+| [tunnel-monitor-v1.7.0](https://github.com/roto31/Tunnel-Monitor---Universal/releases/tag/tunnel-monitor-v1.7.0) | `Tunnel-Monitor-1.7.0.pkg` | **Current.** WAN file, route advisory, VPN speed, spoke policy card. Developer ID signed, notarized, stapled. SHA-256 `06709b9b143560db33bc10beae205411a17a991f185327d31b438ee84b903a78` |
+| [tunnel-monitor-v1.5.0](https://github.com/roto31/Tunnel-Monitor---Universal/releases/tag/tunnel-monitor-v1.5.0) | `Tunnel-Monitor-1.5.0.pkg` | Spoke policy-route card and **Install Checker** |
+| [tunnel-monitor-v1.3.1](https://github.com/roto31/Tunnel-Monitor---Universal/releases/tag/tunnel-monitor-v1.3.1) | `Tunnel-Monitor-1.3.1.pkg` | Earlier notarized public package |
 
-Docs for 1.5.0 live in [`Public/docs/`](Public/docs/) and [`Public/mac/CHANGELOG.md`](Public/mac/CHANGELOG.md). Same text as the public repo: [v1.5.0 release notes](https://github.com/roto31/UniFi-Tunnel-Monitor/blob/v1.5.0/docs/release-notes/v1.5.0.md).
+Public release notes: [v1.7.0](https://github.com/roto31/UniFi-Tunnel-Monitor/blob/v1.7.0/docs/release-notes/v1.7.0.md). Same text as `legacy/Public` mirror docs.
 
-## Current Universal release: v2.0.1
+### Install (public 1.x pkg)
 
-| Artifact | Description |
-|----------|-------------|
-| `Tunnel-Monitor-2.0.1.pkg` | **Recommended** — GUI + launchd + core v2 payload |
-| `Tunnel-Monitor-2.0.1-macOS.app.zip` | Menu bar app only |
-| `CHECKSUMS.sha256` | SHA-256 checksums |
-
-### What is new in v2.0.1 (GUI)
-
-| Feature | Description |
-|---------|-------------|
-| **Technical detail** | Expandable runbook per diagnosis code in the menu bar popover |
-| **Suggested steps** | Numbered operator actions matching core decision tree |
-| **Stale banner** | Warns when `state.json` is older than ~12 minutes |
-| **Schema label** | Shows `state.json` schema version (v2) |
-| **Explain** | Opens Terminal → `tunnel-check --explain` |
-| **Preflight** | Opens Terminal → `tunnel-check --preflight` |
-
-Docs: [`Public/docs/v2/gui-operator-features.md`](Public/docs/v2/gui-operator-features.md)
-
-### Install (pkg)
-
-1. Download `Tunnel-Monitor-2.0.1.pkg` (or latest from Releases).
+1. Download `Tunnel-Monitor-1.7.0.pkg` (Latest).
 2. Open the pkg and enter an administrator password.
 3. Edit `/opt/tunnel-monitor/config.env` — replace every `REPLACE_WITH_*` placeholder.
 4. Open **Tunnel Monitor** from Applications (menu bar).
-5. Verify: `tunnel-check diagnose`, `tunnel-check --preflight`, `tunnel-check --test-email`.
+5. Verify: `tunnel-check`, `sudo tunnel-check --check-now`, `tunnel-check --test-email`.
 
 ### Verify checksum
 
 ```bash
 shasum -a 256 -c CHECKSUMS.sha256
+# or:
+shasum -a 256 Tunnel-Monitor-1.7.0.pkg
+# expect: 06709b9b143560db33bc10beae205411a17a991f185327d31b438ee84b903a78
 ```
-
-### What is included
-
-- **Tunnel Monitor.app** — SwiftUI menu bar GUI (`DiagnosisReference`, stale detection)
-- **LaunchDaemon** — `monitor-engine.sh --role lan_client` every 5 minutes
-- **tunnel-monitor-core v2** — vendored under `/opt/tunnel-monitor/core/`
-- **operator-explain.sh** — shared CLI/GUI runbooks
-- **SwiftBar plugin** — optional menu bar script (deployed by postinstall)
-
-### Not in this release
-
-- UniFi gateway adapter (copy from `adapters/unifi-gateway/` manually)
-- Generic Linux gateway (see wiki)
-- Windows LAN client (see `Public/windows/`)
-- Notarized/signed build unless release notes say otherwise
 
 ---
 
-## Previous: v2.0.0
+## Historical Universal core: v2.0.x (not Latest)
 
-| Artifact | Notes |
-|----------|-------|
-| `Tunnel-Monitor-2.0.0.pkg` | First Universal v2 distribution |
-| `Tunnel-Monitor-2.0.0-macOS.app.zip` | App only; no v2.0.1 GUI runbooks |
+These packages ship **tunnel-monitor-core v2** and the Universal GUI. They are **not** the current Mac download.
 
-Core v2, `gateway_dedup` schema, `GATEWAY_*` wizard keys — see [CHANGELOG.md](CHANGELOG.md).
+| Tag | Package | Notes |
+|-----|---------|--------|
+| [v2.0.0](https://github.com/roto31/Tunnel-Monitor---Universal/releases/tag/v2.0.0) | `Tunnel-Monitor-2.0.0.pkg` | First Universal v2 distribution |
+
+### What was in Universal v2 GUI
+
+| Feature | Description |
+|---------|-------------|
+| **Technical detail** | Expandable runbook per diagnosis code |
+| **Suggested steps** | Numbered operator actions |
+| **Stale banner** | Warns when `state.json` is older than ~12 minutes |
+| **Explain / Preflight** | Terminal → `tunnel-check --explain` / `--preflight` |
+
+Docs: [`Public/docs/v2/gui-operator-features.md`](Public/docs/v2/gui-operator-features.md)
 
 ---
 
 ## Version matrix
 
-| Tag | Core | GUI highlights |
-|-----|------|----------------|
-| [v2.0.1](https://github.com/roto31/Tunnel-Monitor---Universal/releases/tag/v2.0.1) | 2.0.0 | Runbooks, stale banner, Explain/Preflight |
-| [v2.0.0](https://github.com/roto31/Tunnel-Monitor---Universal/releases/tag/v2.0.0) | 2.0.0 | `gateway_dedup`, Liquid Glass UI |
-| v1.1.0 | — | Liquid Glass assets |
-| v1.0.0 | — | Initial public macOS release |
+| Tag | Line | Role |
+|-----|------|------|
+| [tunnel-monitor-v1.7.0](https://github.com/roto31/Tunnel-Monitor---Universal/releases/tag/tunnel-monitor-v1.7.0) | Public 1.x | **Latest** Mac pkg |
+| [tunnel-monitor-v1.5.0](https://github.com/roto31/Tunnel-Monitor---Universal/releases/tag/tunnel-monitor-v1.5.0) | Public 1.x | Prior public pkg |
+| [v2.0.0](https://github.com/roto31/Tunnel-Monitor---Universal/releases/tag/v2.0.0) | Universal core | Historical (not Latest) |
 
-Full history: [`CHANGELOG.md`](CHANGELOG.md).
+Full history: [`CHANGELOG.md`](CHANGELOG.md) / [`CHANGELOG-legacy.md`](CHANGELOG-legacy.md).
 
 ## Building from source
 
